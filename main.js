@@ -31,6 +31,8 @@
 
   // Formulario de contacto: envío real desde el servidor (Vercel)
   var form = document.getElementById('contact-form');
+  // Formulario fuera de servicio temporalmente: no se carga el código ni se envía
+  if (form.hasAttribute('data-fuera-de-servicio')) return;
   var status = document.getElementById('form-status');
   var button = form.querySelector('button[type="submit"]');
   var captchaImg = document.getElementById('captcha-img');

@@ -172,3 +172,12 @@ h2{margin:0;font-size:44px;font-weight:800;text-transform:uppercase;line-height:
 .form-status.is-error{background:#303031;color:#FFFFFF}
 .form-status.is-ok{background:#FFFFFF;color:#303031}
 .submit[disabled]{opacity:.6;cursor:wait}
+
+/* Aviso de formulario fuera de servicio */
+.form-aviso{margin:0;background:#303031;color:#FFFFFF;padding:18px 20px;font-size:16px;line-height:1.6}
+.form-aviso a{color:#FFFFFF;font-weight:700}
+.form-campos{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form-campos[disabled]{opacity:.45}
+.form-campos[disabled] *{cursor:not-allowed}
+@media (max-width:720px){.form-campos{grid-template-columns:1fr}}
+.form[data-fuera-de-servicio] .captcha{display:none}
