@@ -1,4 +1,21 @@
 (function () {
+  // Vídeo de fondo de la portada (YouTube, en bucle y sin sonido)
+  var hv = document.querySelector('.hero-video[data-youtube]');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hv && !reduceMotion) {
+    var id = hv.dataset.youtube;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id +
+      '&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0';
+    f.title = 'Vídeo de Kapital Hunters';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.tabIndex = -1;
+    f.setAttribute('frameborder', '0');
+    // Se muestra un poco después de cargar, para ocultar el arranque del reproductor
+    f.addEventListener('load', function () { setTimeout(function () { f.classList.add('is-on'); }, 1500); });
+    hv.appendChild(f);
+  }
+
   // Filtro de proyectos
   var mareoCats = ['Ocio y deporte', 'Horeca', 'Retail', 'Eventos'];
   var mareo = document.querySelector('.mareo');
