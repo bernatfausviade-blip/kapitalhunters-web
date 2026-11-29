@@ -29,10 +29,30 @@
     a.addEventListener('click', function () { applyFilter(a.dataset.filter); });
   });
 
-  // Formulario de contacto: abre el correo con el mensaje preparado
+  // Formulario de contacto: envío real desde el servidor (Vercel)
   var form = document.getElementById('contact-form');
-  var sent = document.getElementById('form-sent');
-  var error = document.getElementById('form-error');
+  var status = document.getElementById('form-status');
+  var button = form.querySelector('button[type="submit"]');
+  var captchaImg = document.getElementById('captcha-img');
+  var captchaId = document.getElementById('f-captcha-id');
+  var captchaInput = document.getElementById('f-captcha');
+  document.getElementById('f-t').value = String(Date.now());
+
+  function setStatus(text, type) {
+    status.textContent = text;
+    status.className = 'form-status full' + (type ? ' is-' + type : '');
+    status.hidden = !text;
+  }
+
+  function loadCaptcha() {
+    captchaInput.value = '';
+    fetch('/api/captcha', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { captchaImg.src = j.img; captchaId.value = j.nonce; })
+      .catch(function () { setStatus('No se ha podido cargar el código de seguridad. Recarga la página.', 'error'); });
+  }
+  document.getElementById('captcha-new').addEventListener('click', loadCaptcha);
+  loadCaptcha();
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -41,33 +61,28 @@
     if (!d.nombre.value.trim()) missing.push('nombre');
     if (!/^\S+@\S+\.\S+$/.test(d.email.value.trim())) missing.push('un email válido');
     if (!d.mensaje.value.trim()) missing.push('mensaje');
-    if (missing.length) {
-      error.textContent = 'Falta completar: ' + missing.join(', ') + '.';
-      error.hidden = false;
-      return;
-    }
-    if (!d.privacidad.checked) {
-      error.textContent = 'Para enviar el mensaje tienes que aceptar la política de privacidad.';
-      error.hidden = false;
-      return;
-    }
-    error.hidden = true;
-    var subject = '[Web] ' + d.tipo.value + ' – ' + d.nombre.value.trim();
-    var body =
-      'Nombre: ' + d.nombre.value.trim() + '\n' +
-      'Email: ' + d.email.value.trim() + '\n' +
-      'Empresa: ' + (d.empresa.value.trim() || '-') + '\n' +
-      'Tipo de consulta: ' + d.tipo.value + '\n\n' +
-      d.mensaje.value.trim();
-    window.location.href = 'mailto:hunters@kapitalhunters.com?subject=' +
-      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    form.hidden = true;
-    sent.hidden = false;
-  });
+    if (d.captcha.value.trim().length < 5) missing.push('el código de seguridad');
+    if (missing.length) { setStatus('Falta completar: ' + missing.join(', ') + '.', 'error'); return; }
+    if (!d.privacidad.checked) { setStatus('Para enviar el mensaje tienes que aceptar la política de privacidad.', 'error'); return; }
 
-  document.getElementById('form-reset').addEventListener('click', function () {
-    form.reset();
-    sent.hidden = true;
-    form.hidden = false;
+    button.disabled = true;
+    setStatus('Enviando…');
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (j) {
+        if (j.ok) {
+          form.reset();
+          document.getElementById('f-t').value = String(Date.now());
+          setStatus(j.mensaje || '¡Gracias! Hemos recibido tu mensaje.', 'ok');
+        } else {
+          setStatus(j.mensaje || 'No se ha podido enviar el mensaje. Inténtalo de nuevo.', 'error');
+        }
+      })
+      .catch(function () { setStatus('No se ha podido enviar el mensaje. Inténtalo de nuevo.', 'error'); })
+      .then(function () { button.disabled = false; loadCaptcha(); });
   });
 })();

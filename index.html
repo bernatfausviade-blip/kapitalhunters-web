@@ -173,19 +173,22 @@
 <a href="tel:+34635506775" class="phone">+34 635 506 775</a>
 <a href="mailto:hunters@kapitalhunters.com" class="mail">hunters@kapitalhunters.com</a>
 </div>
-<div role="status" class="sent" id="form-sent" hidden>
-<div class="sent-title">¡Gracias!</div>
-<div class="sent-text">Se ha abierto tu programa de correo con el mensaje listo para hunters@kapitalhunters.com. Solo tienes que pulsar «Enviar». Si no se ha abierto, escríbenos directamente a <a href="mailto:hunters@kapitalhunters.com">hunters@kapitalhunters.com</a>.</div>
-<button type="button" id="form-reset">Enviar otro mensaje</button>
-</div>
-<form id="contact-form" class="form" novalidate>
-<label>NOMBRE *<input type="text" name="nombre" required autocomplete="name"></label>
-<label>EMAIL *<input type="email" name="email" required autocomplete="email"></label>
-<label>EMPRESA<input type="text" name="empresa" autocomplete="organization"></label>
+<form id="contact-form" class="form" action="/api/contacto" method="post" novalidate>
+<label>NOMBRE *<input type="text" name="nombre" required autocomplete="name" maxlength="120"></label>
+<label>EMAIL *<input type="email" name="email" required autocomplete="email" maxlength="160"></label>
+<label>EMPRESA<input type="text" name="empresa" autocomplete="organization" maxlength="160"></label>
 <label>TIPO DE CONSULTA<select name="tipo"><option>New business</option><option>Colaboración</option><option>KH Agency</option><option>Trabajar con nosotros</option></select></label>
-<label class="full">MENSAJE *<textarea name="mensaje" rows="4" required></textarea></label>
-<label class="full check"><input type="checkbox" name="privacidad" required>Acepto la&nbsp;<a href="/politica-de-privacidad" target="_blank">política de privacidad</a></label>
-<p class="form-error full" id="form-error" role="alert" hidden></p>
+<label class="full">MENSAJE *<textarea name="mensaje" rows="4" required maxlength="5000"></textarea></label>
+<div class="hp" aria-hidden="true"><label>No rellenar<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="t" id="f-t">
+<input type="hidden" name="captcha_id" id="f-captcha-id">
+<div class="captcha full">
+<img id="captcha-img" class="captcha-img" alt="Código de seguridad: escribe los caracteres de la imagen" width="180" height="56">
+<button type="button" id="captcha-new" class="captcha-new">↻ Otro código</button>
+<label class="captcha-field">CÓDIGO DE SEGURIDAD *<input type="text" name="captcha" id="f-captcha" required maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+</div>
+<label class="full check"><input type="checkbox" name="privacidad" value="1" required>Acepto la&nbsp;<a href="/politica-de-privacidad" target="_blank">política de privacidad</a></label>
+<p class="form-status full" id="form-status" role="status" aria-live="polite" hidden></p>
 <button type="submit" class="full submit">ENVIAR</button>
 </form>
 </div>

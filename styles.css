@@ -159,3 +159,16 @@ h2{margin:0;font-size:44px;font-weight:800;text-transform:uppercase;line-height:
   .form{grid-template-columns:1fr}
   .what,.contact{padding:64px 5%}
 }
+
+/* Formulario: código de seguridad, campo trampa y estado */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.captcha{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+.captcha-img{width:180px;height:56px;display:block;background:#FFFFFF}
+.captcha-new{background:transparent;border:2px solid #303031;color:#303031;height:56px;padding:0 16px;font-weight:700;font-size:13px;cursor:pointer}
+.captcha-new:hover{background:#303031;color:#FFFFFF}
+.form .captcha-field{flex:1 1 200px}
+.form .captcha-field input{padding:14px;border:0;font-size:16px;background:#FFFFFF;color:#303031;text-transform:uppercase;letter-spacing:.2em}
+.form-status{margin:0;padding:14px 16px;font-size:15px;font-weight:600;line-height:1.5}
+.form-status.is-error{background:#303031;color:#FFFFFF}
+.form-status.is-ok{background:#FFFFFF;color:#303031}
+.submit[disabled]{opacity:.6;cursor:wait}
