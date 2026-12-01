@@ -9,7 +9,7 @@ rm -rf "$OUT"
 mkdir -p "$OUT/static"
 
 # Archivos estáticos
-cp "$SRC"/*.html "$SRC"/styles.css "$SRC"/main.js "$SRC"/favicon.svg "$SRC"/robots.txt "$OUT/static/"
+cp "$SRC"/*.html "$SRC"/styles.css "$SRC"/main.js "$SRC"/cookies.js "$SRC"/favicon.svg "$SRC"/robots.txt "$OUT/static/"
 cp -r "$SRC/img" "$OUT/static/"
 # Imágenes de la firma de email de Grupo Mareo (antes en el hosting de CDmon, /mareo/img/)
 if [ -d "$SRC/mareo" ]; then cp -r "$SRC/mareo" "$OUT/static/"; fi
