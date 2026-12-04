@@ -17,11 +17,8 @@
   }
 
   // Filtro de proyectos
-  var mareoCats = ['Ocio y deporte', 'Horeca', 'Retail', 'Eventos'];
-  var mareo = document.querySelector('.mareo');
   var cards = document.querySelectorAll('.card[data-cats]');
   var teaser = document.getElementById('teaser');
-  var othersTitle = document.getElementById('others-title');
   var buttons = document.querySelectorAll('.filters button');
 
   function applyFilter(f) {
@@ -31,9 +28,7 @@
       c.hidden = !show;
       if (show) visible++;
     });
-    mareo.hidden = !(f === 'Todos' || mareoCats.indexOf(f) !== -1);
     teaser.hidden = f !== 'Todos';
-    othersTitle.hidden = !(visible > 0 || f === 'Todos');
     buttons.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.filter === f));
     });
