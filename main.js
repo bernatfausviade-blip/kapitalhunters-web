@@ -7,7 +7,7 @@
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id +
       '&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0';
-    f.title = 'Vídeo de Kapital Hunters';
+    f.title = 'Kapital Hunters video';
     f.allow = 'autoplay; encrypted-media; picture-in-picture';
     f.tabIndex = -1;
     f.setAttribute('frameborder', '0');
@@ -24,11 +24,11 @@
   function applyFilter(f) {
     var visible = 0;
     cards.forEach(function (c) {
-      var show = f === 'Todos' || c.dataset.cats.split('|').indexOf(f) !== -1;
+      var show = f === 'All' || c.dataset.cats.split('|').indexOf(f) !== -1;
       c.hidden = !show;
       if (show) visible++;
     });
-    teaser.hidden = f !== 'Todos';
+    teaser.hidden = f !== 'All';
     buttons.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.filter === f));
     });

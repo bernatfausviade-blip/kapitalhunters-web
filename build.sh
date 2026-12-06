@@ -45,12 +45,13 @@ cat > "$OUT/config.json" <<'JSON'
 {
 "version": 3,
 "routes": [
-{ "src": "^/politica-privacidad/?$", "status": 308, "headers": { "Location": "/politica-de-privacidad" } },
-{ "src": "^/cookies/?$", "status": 308, "headers": { "Location": "/politica-de-cookies" } },
-{ "src": "^/(aviso-legal|politica-de-privacidad|politica-de-cookies)\\.html$", "status": 308, "headers": { "Location": "/$1" } },
+{ "src": "^/(aviso-legal|aviso-legal\\.html)/?$", "status": 308, "headers": { "Location": "/legal-notice" } },
+{ "src": "^/(politica-privacidad|politica-de-privacidad|politica-de-privacidad\\.html)/?$", "status": 308, "headers": { "Location": "/privacy-policy" } },
+{ "src": "^/(cookies|politica-de-cookies|politica-de-cookies\\.html)/?$", "status": 308, "headers": { "Location": "/cookie-policy" } },
+{ "src": "^/(legal-notice|privacy-policy|cookie-policy)\\.html$", "status": 308, "headers": { "Location": "/$1" } },
 { "src": "^/img/(.*)$", "headers": { "Cache-Control": "public, max-age=2592000" }, "continue": true },
 { "handle": "filesystem" },
-{ "src": "^/(aviso-legal|politica-de-privacidad|politica-de-cookies)/?$", "dest": "/$1.html" }
+{ "src": "^/(legal-notice|privacy-policy|cookie-policy)/?$", "dest": "/$1.html" }
 ]
 }
 JSON

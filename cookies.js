@@ -5,6 +5,14 @@
   var s = document.currentScript;
   var IDS = (s && s.getAttribute('data-ga') || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
   var POLITICA = (s && s.getAttribute('data-politica')) || '/politica-de-cookies';
+  var EN = (s && s.getAttribute('data-lang')) === 'en';
+  var T = EN ? {
+    texto: 'We use Google Analytics cookies to count how many people visit the site and improve it. They are only enabled if you accept them.',
+    mas: 'More information', no: 'Reject', si: 'Accept', aviso: 'Cookie notice'
+  } : {
+    texto: 'Usamos cookies de Google Analytics para saber cuántas personas visitan la web y mejorarla. Solo se activan si las aceptas.',
+    mas: 'Más información', no: 'Rechazar', si: 'Aceptar', aviso: 'Aviso de cookies'
+  };
   var CLAVE = 'consentimiento-cookies';
   var cargado = false;
 
@@ -54,10 +62,9 @@
     caja = document.createElement('div');
     caja.className = 'ck';
     caja.setAttribute('role', 'dialog');
-    caja.setAttribute('aria-label', 'Aviso de cookies');
-    caja.innerHTML = '<p>Usamos cookies de Google Analytics para saber cuántas personas visitan la web y mejorarla. ' +
-      'Solo se activan si las aceptas. <a href="' + POLITICA + '">Más información</a>.</p>' +
-      '<div class="ck-b"><button type="button" class="ck-no">Rechazar</button><button type="button" class="ck-si">Aceptar</button></div>';
+    caja.setAttribute('aria-label', T.aviso);
+    caja.innerHTML = '<p>' + T.texto + ' <a href="' + POLITICA + '">' + T.mas + '</a>.</p>' +
+      '<div class="ck-b"><button type="button" class="ck-no">' + T.no + '</button><button type="button" class="ck-si">' + T.si + '</button></div>';
     caja.querySelector('.ck-si').addEventListener('click', function () { guardar('si'); caja.hidden = true; cargarGA(); });
     caja.querySelector('.ck-no').addEventListener('click', function () {
       var antes = leer(); guardar('no'); caja.hidden = true; borrarCookiesGA();

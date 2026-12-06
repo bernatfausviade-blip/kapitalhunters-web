@@ -1,38 +1,77 @@
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://www.kapitalhunters.com/#organizacion",
+  "@id": "https://www.kapitalhunters.com/#organization",
   "name": "Kapital Hunters",
   "alternateName": "KH",
   "url": "https://www.kapitalhunters.com/",
-  "slogan": "Generando oportunidades",
-  "description": "Kapital Hunters crea y gestiona negocios en ocio, deporte, hospitality y eventos desde 2010, en Barcelona, Madrid, Ibiza y Costa Rica. Áreas: ocio y deporte, horeca, eventos e incentivos, hospitality, patrocinios, turismo, retail y agencia (KH Agency).",
+  "slogan": "Generating opportunities",
+  "description": "Kapital Hunters creates and runs businesses in leisure, sport, hospitality and events since 2010, in Barcelona, Madrid, Ibiza and Costa Rica. Areas: leisure and sport, food and beverage, events and incentives, hospitality, sponsorship, tourism, retail and agency (KH Agency).",
   "image": "https://www.kapitalhunters.com/img/hero.jpg",
   "foundingDate": "2010",
-  "foundingLocation": { "@type": "Place", "name": "Bellaterra (Barcelona)" },
+  "foundingLocation": {
+    "@type": "Place",
+    "name": "Bellaterra (Barcelona)"
+  },
   "founders": [
-    { "@type": "Person", "name": "Ramon Casanova", "jobTitle": "Founder & CEO" },
-    { "@type": "Person", "name": "Berni Faus", "jobTitle": "Founder & Hunter" }
+    {
+      "@type": "Person",
+      "name": "Ramon Casanova",
+      "jobTitle": "Founder & CEO"
+    },
+    {
+      "@type": "Person",
+      "name": "Berni Faus",
+      "jobTitle": "Founder & Hunter"
+    }
   ],
-  "numberOfEmployees": { "@type": "QuantitativeValue", "minValue": 80 },
+  "numberOfEmployees": {
+    "@type": "QuantitativeValue",
+    "minValue": 80
+  },
   "email": "hunters@kapitalhunters.com",
   "telephone": "+34635506775",
   "contactPoint": {
     "@type": "ContactPoint",
-    "contactType": "nuevos proyectos y colaboraciones",
+    "contactType": "new projects and partnerships",
     "email": "hunters@kapitalhunters.com",
     "telephone": "+34635506775",
-    "availableLanguage": "es"
+    "availableLanguage": [
+      "en",
+      "es"
+    ]
   },
   "areaServed": [
-    { "@type": "City", "name": "Barcelona" },
-    { "@type": "City", "name": "Madrid" },
-    { "@type": "Place", "name": "Ibiza" },
-    { "@type": "Country", "name": "Costa Rica" }
+    {
+      "@type": "City",
+      "name": "Barcelona"
+    },
+    {
+      "@type": "City",
+      "name": "Madrid"
+    },
+    {
+      "@type": "Place",
+      "name": "Ibiza"
+    },
+    {
+      "@type": "Country",
+      "name": "Costa Rica"
+    }
   ],
-  "knowsAbout": ["Ocio y deporte", "Horeca", "Eventos e incentivos", "Hospitality", "Patrocinios", "Turismo", "Retail", "Marketing y activaciones de marca", "Software a medida para ocio, eventos y hospitality"],
+  "knowsAbout": [
+    "Leisure and sport",
+    "Food and beverage",
+    "Events and incentives",
+    "Hospitality",
+    "Sponsorship",
+    "Tourism",
+    "Retail",
+    "Marketing and brand activations",
+    "Custom software for leisure, events and hospitality"
+  ],
   "sameAs": [
-    "https://es.linkedin.com/company/kapital-hunters",
+    "https://www.linkedin.com/company/kapital-hunters",
     "https://www.instagram.com/kapitalhunters/"
   ],
   "subOrganization": [
@@ -40,15 +79,45 @@
       "@type": "Organization",
       "name": "Grupo Mareo",
       "url": "https://www.grupomareo.com/",
-      "description": "Grupo de restauración y ocio de Kapital Hunters.",
+      "description": "Kapital Hunters' food & beverage and leisure group.",
       "subOrganization": [
-        { "@type": "SportsActivityLocation", "name": "Honna Surf Hub", "url": "https://www.honnasurfhub.com/", "description": "La primera ola de surf artificial abierta al público en España." },
-        { "@type": "Restaurant", "name": "El Xiringuito Madrid", "url": "https://www.elxiringuitomadrid.com/", "description": "Restaurante, coctelería y terraza Beach para tardeos y eventos en X-Madrid (Alcorcón)." }
+        {
+          "@type": "SportsActivityLocation",
+          "name": "Honna Surf Hub",
+          "url": "https://www.honnasurfhub.com/",
+          "description": "The first artificial surf wave open to the public in Spain."
+        },
+        {
+          "@type": "Restaurant",
+          "name": "El Xiringuito Madrid",
+          "url": "https://www.elxiringuitomadrid.com/",
+          "description": "Restaurant, cocktail bar and Beach terrace for afternoon parties and events at X-Madrid (Alcorcón)."
+        }
       ]
     },
-    { "@type": "Hotel", "name": "Hotel Shawandha Resort Costa Rica", "url": "https://shawandha.com/", "description": "Hotel de más de 15.000 m² con 25 habitaciones y restaurante en Puerto Viejo, a 150 m de Playa Chiquita (Caribe Sur de Costa Rica)." },
-    { "@type": "TravelAgency", "name": "Original Costa Rica", "url": "https://www.originalcostarica.com/", "description": "Viajes a medida a Costa Rica junto a partners locales." },
-    { "@type": "Organization", "name": "KH Agency", "description": "Eventos, marketing, comunicación, patrocinios y activaciones para marcas." },
-    { "@type": "Organization", "name": "Brasavo", "url": "https://www.brasavo.com/", "description": "Software a medida para empresas de ocio, eventos y hospitality." }
-  ]
+    {
+      "@type": "Hotel",
+      "name": "Hotel Shawandha Resort Costa Rica",
+      "url": "https://shawandha.com/",
+      "description": "A 15,000+ m² hotel with 25 rooms and a restaurant in Puerto Viejo, 150 m from Playa Chiquita (South Caribbean of Costa Rica)."
+    },
+    {
+      "@type": "TravelAgency",
+      "name": "Original Costa Rica",
+      "url": "https://www.originalcostarica.com/",
+      "description": "Tailor-made trips to Costa Rica with local partners."
+    },
+    {
+      "@type": "Organization",
+      "name": "KH Agency",
+      "description": "Events, marketing, communication, sponsorship and brand activations."
+    },
+    {
+      "@type": "Organization",
+      "name": "Brasavo",
+      "url": "https://www.brasavo.com/",
+      "description": "Custom software for leisure, events and hospitality companies."
+    }
+  ],
+  "inLanguage": "en"
 }
